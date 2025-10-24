@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNova - Home</title>
+    <style>
+        /* Global Styles - Shared across all pages for consistency */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f4f7fa;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header/Navbar - Sticky and full-width */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #007bff;
+        }
+
+        .cta-button {
+            background-color: #007bff;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Hero Section - Expansive and immersive */
+        .hero {
+            background: linear-gradient(to right, #007bff, #00c6ff);
+            color: #fff;
+            text-align: center;
+            padding: 200px 0;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://via.placeholder.com/1920x1080?text=Tech+Background') no-repeat center/cover;
+            opacity: 0.2;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 50px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Introduction Section - Detailed overview */
+        .intro {
+            padding: 100px 0;
+            background-color: #fff;
+        }
+
+        .intro h2 {
+            font-size: 40px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .intro p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            text-align: justify;
+        }
+
+        /* Teaser Sections - Build anticipation */
+        .teaser {
+            padding: 80px 0;
+            background-color: #f4f7fa;
+        }
+
+        .teaser h2 {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .teaser-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .teaser-item {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .teaser-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .teaser-item h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .teaser-item p {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        /* Call to Action Section */
+        .cta-section {
+            background-color: #007bff;
+            color: #fff;
+            text-align: center;
+            padding: 100px 0;
+            width: 100%;
+        }
+
+        .cta-section h2 {
+            font-size: 40px;
+            margin-bottom: 30px;
+        }
+
+        .cta-section p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer - Comprehensive */
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 60px 0;
+            width: 100%;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-section h4 {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #007bff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            border-top: 1px solid #444;
+            padding-top: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            nav {
+                flex-direction: column;
+                height: auto;
+                padding: 20px 0;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 20px;
+                margin-top: 20px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Animations for engagement */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade {
+            animation: fadeIn 1s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">TechNova</div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <a href="contact.html" class="cta-button">Get Started</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content animate-fade">
+            <h1>Welcome to TechNova: Pioneering the Future of Technology</h1>
+            <p>At TechNova, we are dedicated to delivering cutting-edge technology solutions that transform businesses and empower individuals. Our innovative platforms and tools are designed to meet the demands of a rapidly evolving digital landscape, ensuring scalability, security, and seamless user experiences.</p>
+            <a href="features.html" class="cta-button">Explore Features</a>
+        </div>
+    </section>
+
+    <section class="intro">
+        <div class="container animate-fade">
+            <h2>Discover the Power of TechNova</h2>
+            <p>TechNova stands at the forefront of technological innovation, blending advanced artificial intelligence, robust cloud infrastructure, and custom software development to create solutions that drive real-world impact. Founded on the principles of excellence and customer-centricity, our team of experts works tirelessly to push the boundaries of what's possible in tech.</p>
+            <p>In today's fast-paced world, businesses need more than just tools—they need partners who understand their unique challenges and can provide tailored solutions. That's where TechNova comes in. Our comprehensive suite of services covers everything from AI-driven analytics to secure data management, helping organizations of all sizes achieve their goals efficiently and effectively.</p>
+            <p>With a focus on sustainability and ethical practices, TechNova ensures that our technologies not only advance business objectives but also contribute positively to society. We prioritize data privacy, environmental responsibility, and inclusive design in every project we undertake, making us a trusted name in the tech industry.</p>
+            <p>Over the years, TechNova has partnered with leading companies across various sectors, including finance, healthcare, education, and e-commerce. Our success stories highlight how our solutions have increased operational efficiency, reduced costs, and opened new revenue streams for our clients. Whether you're a startup looking to scale or an enterprise seeking digital transformation, TechNova has the expertise to guide you.</p>
+            <p>Our commitment to innovation is evident in our ongoing research and development efforts. We invest heavily in emerging technologies like machine learning, blockchain, and quantum computing to stay ahead of the curve. This forward-thinking approach allows us to offer future-proof solutions that adapt to changing market dynamics and technological advancements.</p>
+            <p>Join the thousands of satisfied customers who have experienced the TechNova difference. Our user-friendly interfaces, combined with powerful backend systems, ensure that technology works for you, not against you. Explore our website to learn more about how we can help you navigate the complexities of the digital age with confidence and ease.</p>
+        </div>
+    </section>
+
+    <section class="teaser">
+        <div class="container">
+            <h2>Why Choose TechNova?</h2>
+            <div class="teaser-grid">
+                <div class="teaser-item animate-fade">
+                    <h3>Innovative Solutions</h3>
+                    <p>Our team develops state-of-the-art technologies that solve complex problems. From AI algorithms that predict market trends to cloud platforms that handle massive data loads, we ensure our solutions are both innovative and practical. We conduct extensive research to incorporate the latest advancements, ensuring our clients always have a competitive edge.</p>
+                    <a href="features.html" class="cta-button">Learn More</a>
+                </div>
+                <div class="teaser-item animate-fade">
+                    <h3>Expert Team</h3>
+                    <p>Comprising industry veterans and young talents, our team brings diverse expertise to every project. With backgrounds in software engineering, data science, and cybersecurity, we collaborate to deliver holistic solutions. Continuous training and knowledge-sharing sessions keep our team at the top of their game.</p>
+                    <a href="about.html" class="cta-button">Meet the Team</a>
+                </div>
+                <div class="teaser-item animate-fade">
+                    <h3>Customer Focus</h3>
+                    <p>We prioritize our clients' needs, offering personalized support and flexible solutions. Our customer success stories demonstrate how we've helped businesses grow and thrive. Regular feedback loops and dedicated account managers ensure that we evolve with our clients' requirements over time.</p>
+                    <a href="contact.html" class="cta-button">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container animate-fade">
+            <h2>Ready to Transform Your Business?</h2>
+            <p>Experience the future of technology with TechNova. Our solutions are designed to scale with your needs, providing reliability and innovation at every step. Don't miss out on the opportunity to elevate your operations—get in touch today and let's build something extraordinary together.</p>
+            <a href="contact.html" class="cta-button">Get Started Now</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>About TechNova</h4>
+                <p>TechNova is a leading provider of innovative technology solutions, committed to driving digital transformation across industries.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p>Email: info@technova.com</p>
+                <p>Phone: +1 (123) 456-7890</p>
+                <p>Address: 123 Tech Street, Innovation City, CA 94043</p>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 TechNova. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+</body>
+</html>
